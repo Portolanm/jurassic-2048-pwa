@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jurassic 2048</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#1f2a2e">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+</head>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+<body>
+
+<div class="app">
+
+  <header class="hud">
+    <div>
+      <h1>🦖 Jurassic 2048</h1>
+      <div class="sub">merge dinosauri evolutivi</div>
+    </div>
+
+    <div class="scorebox">
+      <div>Score</div>
+      <div id="score">0</div>
+    </div>
+  </header>
+
+  <div id="board"></div>
+
+  <div class="buttons">
+    <button onclick="newGame()">Nuova partita</button>
+  </div>
+
+  <div id="gameover" class="gameover hidden">
+    <div class="panel">
+      <h2>Game Over</h2>
+      <button onclick="newGame()">Rigioca</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="storage.js"></script>
+<script src="game.js"></script>
+
+</body>
+</html>
